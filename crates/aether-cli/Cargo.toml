@@ -1,0 +1,27 @@
+[package]
+name = "aether-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "aether"
+path = "src/main.rs"
+
+[dependencies]
+aether-core.workspace = true
+aether-model.workspace = true
+aether-memory.workspace = true
+aether-runtime.workspace = true
+aether-bench.workspace = true
+aether-api.workspace = true
+aether-storage.workspace = true
+aether-scheduler.workspace = true
+
+aether-backend-cpu.workspace = true
+
+aether-quantization.workspace = true
+
+aether-config.workspace = true
+aether-diagnostics.workspace = true

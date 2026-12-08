@@ -1,0 +1,21 @@
+# Rust build output
+/target/
+
+# Model weights are large and never committed
+/models/*.gguf
+/models/*.bin
+/models/*.safetensors
+
+# Local run artefacts
+*.csv.tmp
+bench.json
+/tmp/
+*.log
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

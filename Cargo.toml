@@ -1,0 +1,56 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aether-core",
+    "crates/aether-quantization",
+    "crates/aether-tensor",
+    "crates/aether-storage",
+    "crates/aether-model",
+    "crates/aether-memory",
+    "crates/aether-scheduler",
+    "crates/aether-backend-cpu",
+    "crates/aether-backend-cuda",
+    "crates/aether-backend-vulkan",
+    "crates/aether-backend-metal",
+    "crates/aether-backend-npu",
+    "crates/aether-backend-hip",
+    "crates/aether-speculative",
+    "crates/aether-runtime",
+    "crates/aether-api",
+    "crates/aether-bench",
+    "crates/aether-config",
+    "crates/aether-diagnostics",
+    "crates/aether-cli",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+authors = ["محمد حسام العزام (Muhammad Husam Al-Azzam)"]
+
+[workspace.dependencies]
+aether-core = { path = "crates/aether-core" }
+aether-quantization = { path = "crates/aether-quantization" }
+aether-tensor = { path = "crates/aether-tensor" }
+aether-storage = { path = "crates/aether-storage" }
+aether-model = { path = "crates/aether-model" }
+aether-memory = { path = "crates/aether-memory" }
+aether-scheduler = { path = "crates/aether-scheduler" }
+aether-backend-cpu = { path = "crates/aether-backend-cpu" }
+aether-runtime = { path = "crates/aether-runtime" }
+aether-api = { path = "crates/aether-api" }
+aether-bench = { path = "crates/aether-bench" }
+aether-config = { path = "crates/aether-config" }
+aether-diagnostics = { path = "crates/aether-diagnostics" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

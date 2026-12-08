@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AETHER ENGINE — real run</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #06080c;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #cfd8e3;
+  }
+  .window {
+    width: 100%; min-height: 100vh; overflow: hidden;
+    background: #0d1117; border: 1px solid #232b39;
+    box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .bar {
+    display: flex; align-items: center; gap: 8px; padding: 11px 14px;
+    background: #151b24; border-bottom: 1px solid #232b39;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+  .title { margin-left: 10px; font-size: 12.5px; color: #7d8b9c; letter-spacing: .02em; }
+  .badge {
+    margin-left: auto; font-size: 11px; color: #6ee7b7; background: #062e22;
+    border: 1px solid #0f5132; padding: 3px 9px; border-radius: 999px;
+  }
+  pre {
+    margin: 0; padding: 22px 24px; font-family: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+    font-size: 13.5px; line-height: 1.62; white-space: pre-wrap; color: #d7e2ee;
+  }
+  .cmd { color: #7ee787; }
+  .dim { color: #7d8b9c; }
+  .hi  { color: #79c0ff; }
+  .num { color: #ffa657; }
+  .out { color: #e6edf3; }
+  footer {
+    padding: 12px 24px 16px; font-size: 11.5px; color: #5d6b7c;
+    border-top: 1px solid #1b222c; background: #0b0f15;
+  }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="bar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title">AETHER ENGINE 0.2.0 — target/release/aether.exe</span>
+    <span class="badge">real GGUF inference · no mock</span>
+  </div>
+<pre><span class="cmd">$ aether version</span>
+<span class="out">aether 0.2.0</span>
+<span class="dim">AETHER ENGINE — Founder &amp; Project Director: Mohammad Hossam Alazzam (محمد حسام العزام)</span>
+
+<span class="cmd">$ aether logits -m SmolLM2-135M-Instruct-Q4_K_M.gguf -p "The capital of France is" --top 3</span>
+<span class="out">prompt: "The capital of France is" (5 tokens)</span>
+    <span class="hi">7042</span> p=<span class="num">0.581629</span> logit=<span class="num">16.7698</span>  " Paris"
+     <span class="hi">260</span> p=<span class="num">0.173345</span> logit=<span class="num">15.5592</span>  " the"
+    <span class="hi">3807</span> p=<span class="num">0.066714</span> logit=<span class="num">14.6043</span>  " located"
+
+<span class="cmd">$ aether run -m SmolLM2-135M-Instruct-Q4_K_M.gguf -p "The capital of France is" -n 32 --ctx 256</span>
+<span class="out">model: Smollm2 135M 8k Lc100K Mix1 Ep2 (llama): 30 layers, embd 576, ff 1536, 9 heads (3 kv), head_dim 64, ctx 8192, vocab 49152, rope θ 100000, rms ε 1.0e-5</span>
+<span class="out">memory: weights 98.9 MiB + KV 11.2 MiB + activations 0.2 MiB = 110.3 MiB (budget 300.3 MiB) -&gt; fits</span>
+<span class="out">prompt: The capital of France is</span>
+<span class="out">output:  Paris. Paris is a city known for its historical landmarks, art museums, fashion, gastronomy, and culture. It is the political and economic center of France,</span>
+<span class="out">--- 32 tokens in 5.34s (<span class="num">5.99 tok/s</span>), TTFT <span class="num">282 ms</span>, prompt 5 tokens in 0.28s, peak RSS <span class="num">163.4 MiB</span></span></pre>
+  <footer>Captured from a real session on Windows 11 / 6 cores / no GPU. Text is verbatim output; only the window chrome and colours are added.</footer>
+</div>
+</body>
+</html>

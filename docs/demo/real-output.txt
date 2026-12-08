@@ -1,0 +1,16 @@
+$ aether version
+aether 0.2.0
+AETHER ENGINE — Founder & Project Director: Mohammad Hossam Alazzam (محمد حسام العزام)
+
+$ aether logits -m SmolLM2-135M-Instruct-Q4_K_M.gguf -p "The capital of France is" --top 3
+prompt: "The capital of France is" (5 tokens)
+    7042 p=0.581629 logit=  16.7698  " Paris"
+     260 p=0.173345 logit=  15.5592  " the"
+    3807 p=0.066714 logit=  14.6043  " located"
+
+$ aether run -m SmolLM2-135M-Instruct-Q4_K_M.gguf -p "The capital of France is" -n 32 --ctx 256
+model: Smollm2 135M 8k Lc100K Mix1 Ep2 (llama): 30 layers, embd 576, ff 1536, 9 heads (3 kv), head_dim 64, ctx 8192, vocab 49152, rope θ 100000, rms ε 1.0e-5
+memory: weights 98.9 MiB + KV 11.2 MiB + activations 0.2 MiB = 110.3 MiB (budget 300.3 MiB) -> fits
+prompt: The capital of France is
+output:  Paris. Paris is a city known for its historical landmarks, art museums, fashion, gastronomy, and culture. It is the political and economic center of France,
+--- 32 tokens in 5.34s (5.99 tok/s), TTFT 282 ms, prompt 5 tokens in 0.28s, peak RSS 163.4 MiB

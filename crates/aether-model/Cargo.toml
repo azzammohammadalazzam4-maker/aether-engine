@@ -1,0 +1,12 @@
+[package]
+name = "aether-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+aether-core.workspace = true
+aether-storage.workspace = true
+aether-tensor.workspace = true
+aether-quantization.workspace = true

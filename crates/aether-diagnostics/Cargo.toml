@@ -1,0 +1,12 @@
+[package]
+name = "aether-diagnostics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+aether-core.workspace = true
+aether-memory.workspace = true
+aether-model.workspace = true
+aether-scheduler.workspace = true

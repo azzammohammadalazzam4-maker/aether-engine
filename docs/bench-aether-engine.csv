@@ -1,0 +1,4 @@
+run,prompt_tokens,tokens,ttft_ms,prompt_ms,generation_ms,tokens_per_second,prompt_tokens_per_second,weight_bytes,kv_cache_bytes,peak_rss_bytes
+1,5,32,337.22,337.12,6043.27,5.295,14.832,103668480,11796480,170323968
+2,5,32,495.58,495.31,8062.67,3.969,10.095,103668480,11796480,170569728
+3,5,32,493.90,493.69,7752.93,4.127,10.128,103668480,11796480,170770432

@@ -1,0 +1,21 @@
+# AETHER ENGINE configuration — Founder & Project Director: Mohammad Hossam Alazzam
+# Every value here is optional; unset keys keep the engine defaults.
+# Command-line flags override this file.
+
+[engine]
+# 0 = use every available logical core
+threads = 0
+max_context = 2048
+# prompt tokens per prefill chunk (larger = better prompt throughput)
+prefill_chunk = 64
+
+[sampling]
+temperature = 0.0      # 0 = greedy
+top_p = 1.0
+top_k = 0
+repetition_penalty = 1.0
+seed = 171788  # 0xA37E2026 == default
+
+[server]
+host = "127.0.0.1"
+port = 8088
